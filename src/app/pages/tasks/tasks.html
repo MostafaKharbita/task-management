@@ -1,0 +1,56 @@
+<div class="tasks-wrapper">
+
+  <div class="tasks-header">
+    <div>
+      <h2>My Tasks</h2>
+      <p class="tasks-count">{{ tasks.length }} task{{ tasks.length === 1 ? '' : 's' }}</p>
+    </div>
+
+    <div class="tasks-actions">
+      <a routerLink="/task-form" class="btn-add">+ Add task</a>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="tasks-table-card">
+    <table class="tasks-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td class="task-title">{{ task.title }}</td>
+          <td class="task-desc">{{ task.description }}</td>
+          <td>
+            <span class="badge badge-status" [ngClass]="'status-' + task.status">
+              {{ task.status.replace('_', ' ') }}
+            </span>
+          </td>
+          <td>
+            <span class="badge badge-priority" [ngClass]="'priority-' + task.priority">
+              {{ task.priority }}
+            </span>
+          </td>
+          <td class="task-actions">
+            <button class="btn-icon btn-edit" (click)="editTask(task.id!)">Edit</button>
+            <button class="btn-icon btn-delete" (click)="deleteTask(task.id!)">Delete</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="tasks.length === 0">
+          <td colspan="5" class="empty-state">
+            No tasks yet — click "Add task" to create your first one.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
